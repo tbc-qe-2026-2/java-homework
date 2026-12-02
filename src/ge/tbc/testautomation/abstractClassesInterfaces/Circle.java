@@ -10,7 +10,7 @@ public class Circle extends Figure implements IResizable, IValidFigure {
 
     public Circle(double radius) {
         this.radius = radius;
-        if (!validateFigure()) {
+        if (validateFigure()) {
             throw new RadiusException("RADIUS VALUE NOT VALID");
         }
     }
@@ -54,6 +54,11 @@ public class Circle extends Figure implements IResizable, IValidFigure {
 
     @Override
     public boolean validateFigure() {
-        return radius > 0;
+        return !(radius > 0);
+    }
+
+    @Override
+    public String toString() {
+        return "Circle{radius=" + radius + ", area=" + getArea() + "}";
     }
 }
