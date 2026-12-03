@@ -14,7 +14,7 @@ public class Triangle extends Figure implements IResizable, IValidFigure {
         this.a = a;
         this.b = b;
         this.c = c;
-        if (!validateFigure()) {
+        if (validateFigure()) {
             throw new TriangleException("TRIANGLE SIDES NOT VALID");
         }
     }
@@ -61,9 +61,9 @@ public class Triangle extends Figure implements IResizable, IValidFigure {
 
     @Override
     public boolean validateFigure() {
-        return a > 0 && b > 0 && c > 0
-                && a + b > c
-                && a + c > b
-                && b + c > a;
+        return !(a > 0) || !(b > 0) || !(c > 0)
+                || !(a + b > c)
+                || !(a + c > b)
+                || !(b + c > a);
     }
 }

@@ -1,46 +1,37 @@
 package ge.tbc.testautomation.runners;
 
-import ge.tbc.testautomation.annotationsAndStreams.Analyzable;
-import ge.tbc.testautomation.annotationsAndStreams.VariableNameAnnotation;
+import ge.tbc.testautomation.abstractClassesInterfaces.Circle;
+import ge.tbc.testautomation.figures.Rectangle;
+import ge.tbc.testautomation.generics.AnyPair;
+import ge.tbc.testautomation.generics.FigurePair;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
-import java.util.List;
-import java.util.function.Predicate;
 
 public class Main {
 
-    public static void main(String[] args) {
-        Field[] fields = Analyzable.class.getDeclaredFields();
-
-        Predicate<Field> nameMatches = field -> {
-            VariableNameAnnotation annotation = field.getAnnotation(VariableNameAnnotation.class);
-            return annotation != null
-                    && annotation.name().equals(capitalize(field.getName()));
-        };
-
-        List<Field> matching = Arrays.stream(fields)
-                .filter(nameMatches)
-                .toList();
-
-        List<Field> notMatching = Arrays.stream(fields)
-                .filter(nameMatches.negate())
-                .toList();
-
-        System.out.println("Matching:");
-        matching.forEach(f -> System.out.println("  " + f.getName()));
-
-        System.out.println("Not matching:");
-        notMatching.forEach(f -> System.out.println("  " + f.getName()));
-
-        // 7) გამოუყენებელი ცვლადები, warning-ის გარეშე
-        @SuppressWarnings("unused") int unusedNumber = 42;
-        @SuppressWarnings("unused") String unusedText = "hello";
-        @SuppressWarnings("unused") double unusedDecimal = 3.14;
-        @SuppressWarnings("unused") boolean unusedFlag = true;
+    private static <K, D> AnyPair<Field[], Field[]> getDeclaredFields(K objOne, D objTwo) {
+        Field[] fieldsOne = objOne.getClass().getDeclaredFields();
+        Field[] fieldsTwo = objTwo.getClass().getDeclaredFields();
+        return new AnyPair<>(fieldsOne, fieldsTwo);
     }
 
-    private static String capitalize(String s) {
-        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
+    public static void main(String[] args) {
+        // 5) Integer და String კლასების ველები
+        AnyPair<Field[], Field[]> fields = getDeclaredFields(Integer.valueOf(10), "Hello");
+
+        System.out.println("Integer fields:");
+        System.out.println(Arrays.asList(fields.getElementOne()));
+
+        System.out.println("String fields:");
+        System.out.println(Arrays.asList(fields.getElementTwo()));
+
+        // 6) Circle და Rectangle
+        Circle circle = new Circle(5);
+        Rectangle rectangle = new Rectangle(4, 6);
+        FigurePair<Circle, Rectangle> figurePair = new FigurePair<>(circle, rectangle);
+
+        // 7) პირდაპირ დაბეჭდვა
+        System.out.println(figurePair);
     }
 }
